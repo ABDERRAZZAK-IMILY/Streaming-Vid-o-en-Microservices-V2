@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+          routes:
+            - id: video
+              uri: lb://video-service
+              predicates:
+                - Path=/api/videos,/api/videos/**
+            - id: user
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users,/api/users/**,/api/watchlist,/api/watchlist/**,/api/history,/api/history/**,/api/stats,/api/stats/**
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
