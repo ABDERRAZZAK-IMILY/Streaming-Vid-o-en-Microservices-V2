@@ -1,6 +1,11 @@
 import api from './api';
 import type { Video } from '../model/Video.model';
 
+export const createVideo = async (video: Omit<Video, 'id'>): Promise<Video> => {
+    const response = await api.post<Video>('/videos', video);
+    return response.data;
+};
+
 export const getAllVideos = async (): Promise<Video[]> => {
     const response = await api.get<Video[]>('/videos');
     return response.data;
